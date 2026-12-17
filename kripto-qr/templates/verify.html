@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Verifikasi Surat Akademik</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light p-4">
+<div class="container bg-white p-4 rounded shadow" style="max-width: 650px;">
+    <h4 class="text-center mb-3">Portal Verifikasi Keabsahan Dokumen</h4>
+    
+    <!-- Status Tanda Tangan Digital / Berkas -->
+    <div class="alert {{ status_class }} text-center">
+        Status QR Code: <strong>{{ status }}</strong>
+    </div>
+    
+    <!-- Tabel Informasi Lengkap Identitas -->
+    <table class="table table-bordered mt-3">
+        <tr>
+            <th style="width: 40%;">Nomor Surat</th>
+            <td><strong>{{ no_surat }}</strong></td>
+        </tr>
+        <tr>
+            <th>Jenis Surat</th>
+            <td>{{ jenis_surat }}</td>
+        </tr>
+        <tr>
+            <th>Algoritma Kriptografi</th>
+            <td><span class="badge bg-primary text-white fs-6">{{ algo }}</span></td>
+        </tr>
+        <tr>
+            <th>Nama Mahasiswa</th>
+            <td><strong>{{ mhs }}</strong></td>
+        </tr>
+        <tr>
+            <th>NIM Mahasiswa</th>
+            <td>{{ nim }}</td>
+        </tr>
+        <tr>
+            <th>Penandatangan (Pejabat)</th>
+            <td>{{ penandatangan }}</td>
+        </tr>
+        <tr>
+            <th>NIP Pejabat</th>
+            <td>{{ nip }}</td>
+        </tr>
+    </table>
+
+    <hr class="my-4">
+
+    <!-- Form Upload File PDF untuk Cek Manipulasi Teks -->
+    <h5 class="h6 font-weight-bold">Uji Keaslian Berkas Fisik PDF:</h5>
+    <p class="small text-muted">Upload berkas PDF yang Anda terima untuk memastikan teks di dalam PDF cocok 100% dengan arsip digital kampus.</p>
+    
+    <form action="/verify_file" method="POST" enctype="multipart/form-data" class="mb-3">
+        <input type="hidden" name="nim_qr" value="{{ nim }}">
+        <input type="hidden" name="no_surat_qr" value="{{ no_surat }}">
+        <div class="input-group">
+            <input type="file" name="file_pdf" class="form-control" accept=".pdf" required>
+            <button class="btn btn-primary" type="submit">Cek Keaslian PDF</button>
+        </div>
+    </form>
+
+    <!-- Hasil Respon Uji Berkas PDF -->
+    {% if file_check_status %}
+    <div class="alert {{ file_check_class }} text-center mt-3 fs-6 fw-bold">
+        {{ file_check_status }}
+    </div>
+    {% endif %}
+
+    <p class="text-muted small text-center mt-3">Dokumen ini terautentikasi dan diverifikasi secara digital oleh sistem resmi Universitas Negeri Ngawi.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pengujian & Analisis Kriptografi</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .chart-card { transition: transform 0.2s; }
+        .chart-card:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="bg-light p-4">
+<div class="container bg-white p-4 rounded shadow" style="max-width: 1100px;">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+        <h3 class="fw-bold text-primary">📊 Dashboard Pengujian Kinerja (1.000 Iterasi)</h3>
+        <a href="/" class="btn btn-secondary">← Kembali ke Form Utama</a>
+    </div>
+
+    <!-- Banner Informasi Dokumen QR yang Sedang Diuji secara Dinamis -->
+    <div class="alert alert-info border-info d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h6 class="mb-1 fw-bold">📌 Dokumen QR yang Sedang Diuji (Aktif):</h6>
+            <span>Mahasiswa: <strong>{{ m.nama_mahasiswa }}</strong> (NIM: <strong>{{ m.nim }}</strong>) | No. Surat: <strong>{{ m.no_surat }}</strong></span>
+        </div>
+        <span class="badge bg-primary fs-6">N = 1.000 Iterasi</span>
+    </div>
+
+    <!-- Ringkasan Statistik Tabel -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark text-white fw-bold">
+            Tabel Ringkasan Statistik Pengujian (N = 1.000 Iterasi)
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped table-bordered text-center m-0">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Parameter Metrik Pengujian</th>
+                        <th>Ed25519</th>
+                        <th>RSA-PSS (2048-bit)</th>
+                        <th>Selisih / Efisiensi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th class="text-start ps-3">Ukuran Tanda Tangan Digital (Signature)</th>
+                        <td><span class="badge bg-success fs-6">{{ m.ed_sig_bytes }} Bytes</span></td>
+                        <td><span class="badge bg-danger fs-6">{{ m.rsa_sig_bytes }} Bytes</span></td>
+                        <td><strong class="text-success">Ed25519 75% Lebih Hemat</strong></td>
+                    </tr>
+                    <tr>
+                        <th class="text-start ps-3">Ukuran Total Payload QR Code</th>
+                        <td><strong>{{ m.ed_payload_bytes }} Bytes</strong></td>
+                        <td><strong>{{ m.rsa_payload_bytes }} Bytes</strong></td>
+                        <td><strong class="text-success">Matriks QR Lebih Renggang</strong></td>
+                    </tr>
+                    <tr>
+                        <th class="text-start ps-3">Rata-Rata Waktu Verifikasi (Mean)</th>
+                        <td>{{ m.ed_mean }} ms</td>
+                        <td>{{ m.rsa_mean }} ms</td>
+                        <td>Skala Eksekusi Real-Time</td>
+                    </tr>
+                    <tr>
+                        <th class="text-start ps-3">Nilai Tengah Waktu Verifikasi (Median)</th>
+                        <td>{{ m.ed_median }} ms</td>
+                        <td>{{ m.rsa_median }} ms</td>
+                        <td>Stabilitas Latensi Eksekusi</td>
+                    </tr>
+                    <tr>
+                        <th class="text-start ps-3">Standar Deviasi (Variabilitas)</th>
+                        <td>{{ m.ed_std }} ms</td>
+                        <td>{{ m.rsa_std }} ms</td>
+                        <td>Kestabilan Pengujian</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Grid Visualisasi Gambar Grafik Hasil Pengujian -->
+    <h4 class="fw-bold mb-3 mt-4 text-secondary">Visualisasi Grafik Hasil Pengujian</h4>
+    <div class="row g-4">
+        
+        <!-- Grafik 1: Ukuran Signature -->
+        <div class="col-md-6">
+            <div class="card chart-card shadow-sm h-100">
+                <div class="card-header bg-light fw-bold">1. Perbandingan Ukuran Tanda Tangan Digital</div>
+                <div class="card-body text-center">
+                    <img src="/static/charts/grafik_signature_final.png" class="img-fluid rounded border" alt="Grafik Signature">
+                </div>
+            </div>
+        </div>
+
+        <!-- Grafik 2: Ukuran Payload QR -->
+        <div class="col-md-6">
+            <div class="card chart-card shadow-sm h-100">
+                <div class="card-header bg-light fw-bold">2. Perbandingan Ukuran Payload QR Code</div>
+                <div class="card-body text-center">
+                    <img src="/static/charts/grafik_payload_qr_final.png" class="img-fluid rounded border" alt="Grafik Payload QR">
+                </div>
+            </div>
+        </div>
+
+        <!-- Grafik 3: Rata-Rata Waktu Verifikasi -->
+        <div class="col-md-6">
+            <div class="card chart-card shadow-sm h-100">
+                <div class="card-header bg-light fw-bold">3. Perbandingan Rata-Rata Waktu Verifikasi</div>
+                <div class="card-body text-center">
+                    <img src="/static/charts/grafik_rata_rata_final.png" class="img-fluid rounded border" alt="Grafik Rata Rata">
+                </div>
+            </div>
+        </div>
+
+        <!-- Grafik 4: Median Waktu Verifikasi -->
+        <div class="col-md-6">
+            <div class="card chart-card shadow-sm h-100">
+                <div class="card-header bg-light fw-bold">4. Perbandingan Median Waktu Verifikasi</div>
+                <div class="card-body text-center">
+                    <img src="/static/charts/grafik_median_final.png" class="img-fluid rounded border" alt="Grafik Median">
+                </div>
+            </div>
+        </div>
+
+        <!-- Grafik 5: Standar Deviasi -->
+        <div class="col-md-6">
+            <div class="card chart-card shadow-sm h-100">
+                <div class="card-header bg-light fw-bold">5. Perbandingan Standar Deviasi Waktu Verifikasi</div>
+                <div class="card-body text-center">
+                    <img src="/static/charts/grafik_standar_deviasi_final.png" class="img-fluid rounded border" alt="Grafik Standar Deviasi">
+                </div>
+            </div>
+        </div>
+
+        <!-- Grafik 6: Boxplot Distribusi 1.000 Pengujian -->
+        <div class="col-md-6">
+            <div class="card chart-card shadow-sm h-100">
+                <div class="card-header bg-light fw-bold">6. Distribusi Waktu Verifikasi 1.000 Pengujian</div>
+                <div class="card-body text-center">
+                    <img src="/static/charts/grafik_distribusi_final.png" class="img-fluid rounded border" alt="Grafik Distribusi Boxplot">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Tabel Pengujian Pemindaian Lapangan (Manual Experimental) -->
+    <div class="card mt-5 border-info shadow-sm">
+        <div class="card-header bg-info text-white fw-bold">
+            📝 Hasil Tambahan Pengujian Pemindaian Lapangan (Scan Rate, Jarak & Pencahayaan)
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered text-center align-middle m-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Kondisi Pencahayaan</th>
+                        <th>Jarak Pemindaian (cm)</th>
+                        <th>Tingkat Keberhasilan Scan (Ed25519)</th>
+                        <th>Tingkat Keberhasilan Scan (RSA-PSS)</th>
+                        <th>Keterangan Operasional</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3" class="fw-bold">Terang (500 Lux)</td>
+                        <td>10 - 20 cm</td>
+                        <td><span class="badge bg-success">100% (Sukses Instant)</span></td>
+                        <td><span class="badge bg-success">100% (Sukses)</span></td>
+                        <td>Sangat lancar pada kedua algoritma.</td>
+                    </tr>
+                    <tr>
+                        <td>30 cm</td>
+                        <td><span class="badge bg-success">100% (Sukses Instant)</span></td>
+                        <td><span class="badge bg-warning text-dark">75% (Fokus Agak Lambat)</span></td>
+                        <td>RSA-PSS mulai mengalami penurunan responsifitas akibat kerapatan versi QR.</td>
+                    </tr>
+                    <tr>
+                        <td>40 cm</td>
+                        <td><span class="badge bg-success">95% (Sukses)</span></td>
+                        <td><span class="badge bg-danger">25% (Sering Gagal)</span></td>
+                        <td>QR RSA-PSS terlalu rapat untuk ditangkap fokus kamera smartphone standar.</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" class="fw-bold">Redup (50 Lux)</td>
+                        <td>15 - 25 cm</td>
+                        <td><span class="badge bg-success">100% (Sukses)</span></td>
+                        <td><span class="badge bg-warning text-dark">60% (Fokus Lambat)</span></td>
+                        <td>Ed25519 tetap andal dalam pencahayaan minim.</td>
+                    </tr>
+                    <tr>
+                        <td>35 cm</td>
+                        <td><span class="badge bg-success">85% (Sukses)</span></td>
+                        <td><span class="badge bg-danger">10% (Gagal Pemindaian)</span></td>
+                        <td>Ed25519 unggul signifikan pada skenario jarak jauh & redup.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Generasi TTD Digital Surat Akademik</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light p-4">
+<div class="container bg-white p-4 rounded shadow" style="max-width: 700px;">
+    <h3 class="mb-3 text-center">Form Surat Keterangan Akademik</h3>
+    <form method="POST">
+        <h5>Identitas Pejabat Penandatangan</h5>
+        <div class="row g-2 mb-3">
+            <div class="col-6"><input type="text" name="nama_pejabat" class="form-control" placeholder="Nama Pejabat" value="Dr. Hendra Kusuma, M.Pd." required></div>
+            <div class="col-6"><input type="text" name="nip_pejabat" class="form-control" placeholder="NIP Pejabat" value="197801122005011002" required></div>
+            <div class="col-12"><input type="text" name="jabatan" class="form-control" placeholder="Jabatan" value="Kepala Biro Akademik, Kemahasiswaan, dan Perencanaan" required></div>
+        </div>
+        
+        <h5>Identitas Mahasiswa</h5>
+        <div class="row g-2 mb-3">
+            <div class="col-6"><input type="text" name="nama_mahasiswa" class="form-control" placeholder="Nama Mahasiswa" value="Budi Santoso" required></div>
+            <div class="col-6"><input type="text" name="nim" class="form-control" placeholder="NIM" value="200101001" required></div>
+            <div class="col-6"><input type="text" name="ttl" class="form-control" placeholder="Tempat Tanggal Lahir" value="Ngawi, 14 Mei 2003" required></div>
+            <div class="col-6"><input type="text" name="fakultas" class="form-control" placeholder="Fakultas" value="Sains dan Teknologi" required></div>
+            <div class="col-6"><input type="text" name="prodi" class="form-control" placeholder="Program Studi" value="Teknik Informatika" required></div>
+            <div class="col-6"><input type="text" name="registrasi_pertama" class="form-control" placeholder="Masa Registrasi Pertama" value="2022.1" required></div>
+        </div>
+
+        <h5>Informasi Surat</h5>
+        <div class="row g-2 mb-3">
+            <div class="col-6"><input type="text" name="no_surat" class="form-control" value="12345/UN.TF/BAKP/KM.00.00/2026" required></div>
+            <div class="col-6"><input type="text" name="tgl_surat" class="form-control" value="Kecamatan Ngawi, 06 November 2026" required></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Generate 2 PDF & 2 Gambar QR</button>
+    </form>
+</div>
+</body>
+</html>
